@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鄭鈞 | 業務 × 科技 × 人才</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #6C63FF;
+      --accent: #FF6584;
+      --dark: #1a1a2e;
+      --light: #f4f4ff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans TC', sans-serif; background: #fff; color: #333; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      box-shadow: 0 1px 20px rgba(0,0,0,0.07);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo {
+      font-weight: 900; font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: #555; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 55%, #0f3460 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; }
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.15;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--primary); top: -150px; right: -150px; animation: drift 10s ease-in-out infinite; }
+    .blob-2 { width: 400px; height: 400px; background: var(--accent); bottom: -100px; left: -100px; animation: drift 8s ease-in-out infinite reverse; }
+    .blob-3 { width: 250px; height: 250px; background: #43CBFF; top: 45%; left: 25%; animation: drift 12s ease-in-out infinite; }
+    @keyframes drift { 0%,100%{transform:translate(0,0)} 33%{transform:translate(20px,-25px)} 66%{transform:translate(-15px,15px)} }
+
+    .hero-content { text-align: center; color: #fff; position: relative; z-index: 1; padding: 2rem; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(108,99,255,0.25);
+      border: 1px solid rgba(108,99,255,0.5);
+      color: #b8b0ff;
+      padding: 0.4rem 1.2rem; border-radius: 50px;
+      font-size: 0.85rem; margin-bottom: 1.5rem;
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero-name {
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 900; margin-bottom: 0.5rem;
+      animation: fadeDown 0.8s 0.15s ease both;
+    }
+    .hero-name span {
+      background: linear-gradient(135deg, #a89fff, #FF6584);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: rgba(255,255,255,0.55); font-weight: 300;
+      letter-spacing: 0.05em; margin-bottom: 2.5rem;
+      animation: fadeDown 0.8s 0.3s ease both;
+    }
+    .hero-pills {
+      display: flex; gap: 0.8rem; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 3rem;
+      animation: fadeDown 0.8s 0.45s ease both;
+    }
+    .pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff; padding: 0.5rem 1.2rem; border-radius: 50px;
+      font-size: 0.9rem; font-weight: 500;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; padding: 1rem 2.8rem;
+      border-radius: 50px; text-decoration: none;
+      font-weight: 700; font-size: 1.05rem;
+      box-shadow: 0 8px 30px rgba(108,99,255,0.45);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeDown 0.8s 0.6s ease both;
+    }
+    .hero-cta:hover { transform: translateY(-4px); box-shadow: 0 16px 45px rgba(108,99,255,0.55); }
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,0.3); font-size: 0.78rem; text-align: center;
+    }
+    .scroll-arrow {
+      width: 20px; height: 20px;
+      border-right: 2px solid rgba(255,255,255,0.25);
+      border-bottom: 2px solid rgba(255,255,255,0.25);
+      transform: rotate(45deg); margin: 0.5rem auto;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── SHARED SECTION ── */
+    section { padding: 6rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .label {
+      font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--primary); margin-bottom: 0.5rem;
+    }
+    .sec-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900; color: var(--dark); margin-bottom: 1rem;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--light); }
+    .about-grid {
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .avatar {
+      width: 200px; height: 200px; border-radius: 28px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      box-shadow: 0 20px 60px rgba(108,99,255,0.35);
+      flex-shrink: 0;
+    }
+    .about-text p { font-size: 1.05rem; line-height: 1.85; color: #555; margin-bottom: 0.9rem; }
+    .stats { display: flex; gap: 3rem; margin-top: 2rem; }
+    .stat-num {
+      font-size: 2.5rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 0.82rem; color: #999; margin-top: 0.1rem; }
+
+    /* ── EXPERIENCE ── */
+    .timeline { position: relative; padding-left: 2.5rem; margin-top: 3rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 4px; bottom: 4px;
+      width: 3px; background: linear-gradient(to bottom, var(--primary), var(--accent));
+      border-radius: 3px;
+    }
+    .exp-item { position: relative; margin-bottom: 2.5rem; }
+    .exp-dot {
+      position: absolute; left: -2.85rem; top: 0.4rem;
+      width: 16px; height: 16px;
+      background: var(--primary); border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px var(--primary);
+    }
+    .exp-card {
+      background: #fff; border-radius: 18px;
+      padding: 1.6rem 2rem;
+      border: 1.5px solid rgba(108,99,255,0.15);
+      box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .exp-card:hover { transform: translateX(6px); box-shadow: 0 8px 40px rgba(108,99,255,0.12); }
+    .exp-period { font-size: 0.78rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+    .exp-title { font-size: 1.25rem; font-weight: 700; color: var(--dark); margin: 0.3rem 0 0.2rem; }
+    .exp-company { font-size: 0.95rem; color: #aaa; margin-bottom: 0.9rem; }
+    .exp-desc { font-size: 0.93rem; line-height: 1.75; color: #666; }
+    .tag-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .tag {
+      background: rgba(108,99,255,0.1); color: var(--primary);
+      padding: 0.25rem 0.75rem; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600;
+    }
+
+    /* ── SKILLS ── */
+    .skills { background: var(--light); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .skill-card {
+      background: #fff; border-radius: 22px; padding: 2rem;
+      text-align: center;
+      border: 1.5px solid rgba(108,99,255,0.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .skill-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(108,99,255,0.15); }
+    .skill-icon { font-size: 2.5rem; margin-bottom: 0.9rem; }
+    .skill-name { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+    .skill-desc { font-size: 0.82rem; color: #999; line-height: 1.6; }
+    .level-bar {
+      display: flex; gap: 5px; justify-content: center; margin-top: 1.2rem;
+    }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #e5e5e5;
+      transition: background 0.3s;
+    }
+    .dot.on { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 55%, #0f3460 100%);
+      color: #fff;
+    }
+    .contact .sec-title { color: #fff; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .contact-intro { font-size: 1.1rem; color: rgba(255,255,255,0.6); line-height: 1.9; margin-top: 1rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; padding: 1.2rem 1.6rem;
+      text-decoration: none; color: #fff;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .contact-item:hover { background: rgba(108,99,255,0.25); transform: translateX(6px); }
+    .ci-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .ci-main { font-weight: 600; font-size: 0.95rem; }
+    .ci-sub { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 0.15rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d0d1a;
+      color: rgba(255,255,255,0.35);
+      text-align: center; padding: 1.5rem;
+      font-size: 0.82rem;
+    }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.up { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .avatar { margin: 0 auto; }
+      .stats { justify-content: center; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">鄭鈞</div>
+      <ul class="nav-links">
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#experience">工作經歷</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#contact">聯絡</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">👋 嗨，歡迎認識我</div>
+      <h1 class="hero-name"><span>鄭鈞</span></h1>
+      <p class="hero-sub">業務 × 科技 × 人才</p>
+      <div class="hero-pills">
+        <span class="pill">💼 富邦人壽 業務經理</span>
+        <span class="pill">🤖 AI 工具應用</span>
+        <span class="pill">👥 人才招募培訓</span>
+      </div>
+      <a href="#about" class="hero-cta">認識我 →</a>
+    </div>
+    <div class="scroll-hint">
+      <span>往下滑</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="avatar reveal">🧑‍💼</div>
+        <div class="about-text reveal">
+          <div class="label">About Me</div>
+          <h2 class="sec-title">關於我</h2>
+          <p>我是鄭鈞，1995 年生，現任富邦人壽業務經理。主要工作涵蓋業績銷售、人才招募、新人培訓與團隊管理。</p>
+          <p>對科技工具充滿熱情，持續將 GAS、Claude API 等自動化工具導入日常工作，讓繁瑣流程變得高效，讓數據輔助決策。</p>
+          <p>相信「業務 × 科技」的結合，能創造遠超傳統做法的可能性。</p>
+          <div class="stats">
+            <div>
+              <div class="stat-num">5+</div>
+              <div class="stat-label">年業務經驗</div>
+            </div>
+            <div>
+              <div class="stat-num">10+</div>
+              <div class="stat-label">自動化專案</div>
+            </div>
+            <div>
+              <div class="stat-num">∞</div>
+              <div class="stat-label">學習慾望</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-inner">
+      <div class="label reveal">Experience</div>
+      <h2 class="sec-title reveal">工作經歷</h2>
+      <div class="timeline">
+        <div class="exp-item reveal">
+          <div class="exp-dot"></div>
+          <div class="exp-card">
+            <div class="exp-period">2020 — 現在</div>
+            <div class="exp-title">業務經理</div>
+            <div class="exp-company">富邦人壽</div>
+            <div class="exp-desc">
+              負責壽險商品銷售、客戶保障規劃提案，同時帶領團隊進行人才招募與培訓。<br>
+              建立 GAS + Claude API 職涯測驗系統，大幅提升招募流程效率；設計校園招募問卷與話術腳本，拓展年輕族群人才管道。
+            </div>
+            <div class="tag-row">
+              <span class="tag">業績銷售</span>
+              <span class="tag">人才招募</span>
+              <span class="tag">培訓設計</span>
+              <span class="tag">團隊管理</span>
+              <span class="tag">AI 應用</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills">
+    <div class="section-inner">
+      <div class="label reveal">Skills & Tools</div>
+      <h2 class="sec-title reveal">技能 / 工具</h2>
+      <div class="skills-grid">
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">📊</div>
+          <div class="skill-name">Google Apps Script</div>
+          <div class="skill-desc">表單自動化、試算表整合、自動寄信、WebApp 開發</div>
+          <div class="level-bar">
+            <div class="dot on"></div><div class="dot on"></div>
+            <div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-name">Claude API</div>
+          <div class="skill-desc">串接 AI 自動生成報告、批次處理、職涯測驗系統</div>
+          <div class="level-bar">
+            <div class="dot on"></div><div class="dot on"></div>
+            <div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">💼</div>
+          <div class="skill-name">業務銷售</div>
+          <div class="skill-desc">壽險商品銷售、客戶需求分析、保障規劃提案</div>
+          <div class="level-bar">
+            <div class="dot on"></div><div class="dot on"></div>
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">👥</div>
+          <div class="skill-name">人才招募</div>
+          <div class="skill-desc">104 人力銀行、校園招募、履歷篩選、面談設計</div>
+          <div class="level-bar">
+            <div class="dot on"></div><div class="dot on"></div>
+            <div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">🎯</div>
+          <div class="skill-name">培訓設計</div>
+          <div class="skill-desc">新人育成計畫、話術腳本、職涯發展規劃</div>
+          <div class="level-bar">
+            <div class="dot on"></div><div class="dot on"></div>
+            <div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">⚡</div>
+          <div class="skill-name">流程自動化</div>
+          <div class="skill-desc">工作流整合、資料批次處理、報表自動產出</div>
+          <div class="level-bar">
+            <div class="dot on"></div><div class="dot on"></div>
+            <div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="label" style="color:rgba(255,255,255,0.45)">Contact</div>
+          <h2 class="sec-title">聯絡我</h2>
+          <p class="contact-intro">
+            無論是業務合作、職涯諮詢，<br>
+            或是對 AI 工具應用有興趣想交流，<br>
+            都歡迎來找我！
+          </p>
+        </div>
+        <div class="contact-items reveal">
+          <a href="mailto:rmp8280410@gmail.com" class="contact-item">
+            <div class="ci-icon">📧</div>
+            <div>
+              <div class="ci-main">電子郵件</div>
+              <div class="ci-sub">rmp8280410@gmail.com</div>
+            </div>
+          </a>
+          <!-- 可以在這裡加入 LINE / LinkedIn 等聯絡方式 -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 鄭鈞 · Built with Claude Code
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('up'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Active nav highlight
+    const secs = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      secs.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.id; });
+      links.forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === `#${cur}`);
+      });
+    });
+  </script>
+</body>
+</html>
